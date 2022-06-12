@@ -58,6 +58,16 @@ public class mymod(){
 }
 ```
 
+do not forget to add dependency in your toml  
+```
+[[dependencies.mymodid]]
+    modId="applecrates"
+    mandatory=false
+    versionRange="[1.2.0,)"
+    ordering="NONE"
+    side="BOTH"
+```
+
 you are now free to add a block model file to your mod, as well as a blockstate, item model, language entry, loot table, recipe , a non flammable tag and an axe harvest tag.  
 
 too lazy ? no worries ! 
