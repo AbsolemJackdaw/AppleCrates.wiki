@@ -46,6 +46,18 @@ public class CrateCompat(){
 ```  
 this will pair up the 'woodname' to your modid. this will add a block to the game called 'applecrates:myModId_woodname_crate'  
 
+Call CrateCompat.init() in your mod's constructor !!
+
+```
+@mod(modid)
+public class mymod(){
+   public mymod(){
+       if (ModList.get().isLoaded("applecrates"))
+            CrateCompat.init();
+   }
+}
+```
+
 you are now free to add a block model file to your mod, as well as a blockstate, item model, language entry, loot table, recipe , a non flammable tag and an axe harvest tag.  
 
 too lazy ? no worries ! 
