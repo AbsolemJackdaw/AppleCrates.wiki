@@ -8,7 +8,7 @@ Check out the download page :
 https://www.curseforge.com/minecraft/mc-mods/apple-crates  
 
 Check out the CrateAPI :  
-[page to come]  
+https://github.com/ArtixAllMighty/AppleCrates/wiki/Crate-API  
 
 Learn about Unlimited Shops ! (shops for owners to setup for people to buy unlimited)  
 [page to come]  
