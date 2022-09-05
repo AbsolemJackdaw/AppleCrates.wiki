@@ -18,7 +18,7 @@ repositories {
 }
 
 dependencies{
-    runtimeOnly fg.deobf("curse.maven:apple-crates-630726:{file id}")
+    implementation fg.deobf("curse.maven:apple-crates-630726:{file id}")
 
 }
 ```
