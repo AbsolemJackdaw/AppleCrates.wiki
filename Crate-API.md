@@ -31,7 +31,7 @@ from : https://www.curseforge.com/minecraft/mc-mods/apple-crates/files/3828943
 ## Loading in a new crate  
 
 best practice would be making a new class called CrateCompat  
-in this class you can put a 'public void sattic init()' in which we will be calling the crate builder. 
+in this class you can put a 'public void static init()' in which we will be calling the crate builder. 
 
 making a crate is fairly easy. If your mod follows minecraft's standards of adding blocks, all you'd need to do is make a new crate builder  
 
@@ -73,37 +73,21 @@ you are now free to add a block model file to your mod, as well as a blockstate,
 too lazy ? no worries ! 
 
 ## Data Gen  
-AppleCrates API exposes its datagen for you, so you dont have to manualyl try and figure out how AppleCrates does its thing.  
+Apple Crates API exposes its datagen for you, so you dont have to manually try and figure out how Apple Crates does its thing.  
 
 ```
 @Mod.EventBusSubscriber(modid = "myModId", bus = Mod.EventBusSubscriber.Bus.MOD)
 public class DataGenerators {
 
-    @SubscribeEvent
-    public static void gatherData(GatherDataEvent event) {
-        DataGenerator generator = event.getGenerator();
-
-        if (event.includeServer()) {
-            generator.addProvider(new CrateTag(generator, event.getExistingFileHelper()));
-            generator.addProvider(new CrateRecipes(generator));
-            generator.addProvider(new CrateLoot(generator));
-        }
-        if (event.includeClient()) {
-            generator.addProvider(new CrateModels(generator, event.getExistingFileHelper()));
-            generator.addProvider(new CrateStates(generator, event.getExistingFileHelper()));
-            generator.addProvider(new CrateItems(generator, event.getExistingFileHelper()));
-            //languages of choice here
-            generator.addProvider(new CrateLanguage(generator, "en_uk"));
-            generator.addProvider(new CrateLanguage(generator, "en_us"));
-
-        }
+       @SubscribeEvent
+    public static void gen(GatherDataEvent event) {
+        DataGenerators.generatedCrates("myModId", event);
     }
 }
 ```
 
 You do need the DataGen runs for this, so if you happen to have removed those, make sure to put them back in !  
 running the data client will now generate all needed files for you.  
-I believe you could also just make a new class extending this one, and annotating it with the event subscriber bus. [to be tested]  
 
 ## Datagen issues and Irregular Blocks  
 
