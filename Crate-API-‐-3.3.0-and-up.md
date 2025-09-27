@@ -2,7 +2,7 @@
 
 add apple crates to your modding environement : 
   
-```
+```java
 repositories {
     mavenLocal()
     maven {
@@ -17,11 +17,11 @@ repositories {
 
 Add your (mod)implementation
 ### Neo/Forge
-```
+```gradle
 dependencies{
     implementation ("curse.maven:apple-crates-630726:{file id}")
 }
-```
+```gradle
 ### Fabric
 ```
 dependencies{
@@ -44,7 +44,7 @@ This will pair up the 'woodname' to your modid. this will add a block to the gam
 
 _**Best practice tip** : The woodname should match the registryname of the wood or planks you want to add a crate for._  
 
-```
+```java
 import jackdaw.applecrates.api.AppleCrateAPI.AppleCrateBuilder;
 
 public class CrateCompat(){
@@ -57,7 +57,7 @@ public class CrateCompat(){
 Call CrateCompat.init() in your mod's constructor !!
 
 ### Neo/Forge
-```
+```java
 @Mod(MyMod.MODID)
 public class MyMod{
       public static final String MODID = "mymod";
@@ -68,7 +68,7 @@ public class MyMod{
 ```   
 
 do not forget to add dependency in your toml  
-```
+```toml
 [[dependencies.mymodid]]
     modId="applecrates"
     mandatory=false
@@ -80,7 +80,7 @@ do not forget to add dependency in your toml
 
 ### Fabric
 
-```
+```java
 public class MyMod implements ModInitializer {
       @Override
       public onInitialize(){
@@ -97,7 +97,7 @@ too lazy ? no worries !
 ## Data Gen in Neo/Forge  
 Apple Crates API exposes its datagen for you, so you dont have to manually try and figure out how Apple Crates does its thing.  
 
-```
+```java
 @EventBusSubscriber(modid = "myModId")
 public class DataGenerators {
     @SubscribeEvent
