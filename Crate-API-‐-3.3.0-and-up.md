@@ -21,9 +21,9 @@ Add your (mod)implementation
 dependencies{
     implementation ("curse.maven:apple-crates-630726:{file id}")
 }
-```gradle
-### Fabric
 ```
+### Fabric
+```gradle
 dependencies{
     modImplementation ("curse.maven:apple-crates-630726:{file id}")
 }
