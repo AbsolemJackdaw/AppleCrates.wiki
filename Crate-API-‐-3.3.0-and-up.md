@@ -2,7 +2,7 @@
 
 add apple crates to your modding environement : 
   
-```java
+```gradle
 repositories {
     mavenLocal()
     maven {
