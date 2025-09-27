@@ -73,7 +73,7 @@ Do not forget to add dependency in your toml:
 ```toml
 [[dependencies.mymodid]]
     modId="applecrates"
-    type="required" //mandatory = true
+    type="required" #mandatory = true
     versionRange="[3.3,)"
     ordering="NONE"
     side="BOTH"
@@ -82,7 +82,7 @@ Do not forget to add dependency in your toml:
 ```toml
 [[dependencies.mymodid]]
     modId="applecrates"
-    type="optional" //mandatory = false
+    type="optional" #mandatory = false
     versionRange="[3.3,)"
     ordering="NONE"
     side="BOTH"
