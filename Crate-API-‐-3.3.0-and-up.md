@@ -67,17 +67,26 @@ public class MyMod{
 }
 ```   
 
-do not forget to add dependency in your toml  
+Do not forget to add dependency in your toml:  
+
+* Hard dependency for an addon or compat layer mod  
 ```toml
 [[dependencies.mymodid]]
     modId="applecrates"
-    mandatory=false
+    type="required" //mandatory = true
     versionRange="[3.3,)"
     ordering="NONE"
     side="BOTH"
 ```  
-  
-
+* Soft dependency for an integrated compat layer:  
+```toml
+[[dependencies.mymodid]]
+    modId="applecrates"
+    type="optional" //mandatory = false
+    versionRange="[3.3,)"
+    ordering="NONE"
+    side="BOTH"
+``` 
 ### Fabric
 
 ```java
