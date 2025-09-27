@@ -89,7 +89,42 @@ public class MyMod implements ModInitializer {
 }
 ```  
 
+## Register the crates to your Modloader  
+After having build your own crates, you will need to register them to the modloader's Registries so the game knows your items exist.  
+For Neo/Forge you will have to provide your own block, item and block entity registry.  
+To register your crate to the registries, call ```java GeneralRegistry.prepareForRegistry```
+### Neo/Forge  
+```java
+    public static final String MODID = "mymod";
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MODID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MODID);
 
+    public MyMod() {
+        BLOCKS.register(bus);
+        ITEMS.register(bus);
+        BLOCK_ENTITY_TYPES.register(bus);
+
+        new AppleCrateAPI.AppleCrateBuilder("compatModId", MODID, "woodname").register();
+
+        GeneralRegistry.prepareForRegistry(MODID, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    }
+```  
+
+### Fabric  
+```java
+    public static final String MODID = "mymod";
+
+    @Override
+    public void onInitialize() {
+
+        new AppleCrateAPI.AppleCrateBuilder("compatModId, MODID, "woodname").register();
+
+        GeneralRegistry.prepareForRegistry(MODID);
+    }
+```  
+
+## Finalizing your addon  
 You are now free to add a block model file to your mod, as well as a blockstate, item model, language entry, loot table, recipe , a non flammable tag and an axe harvest tag.  
 
 too lazy ? no worries ! 
