@@ -183,7 +183,18 @@ If you happen to have an irregularity in your texture placement, the AppleCrateB
         Looks for the block or plank texture in the minecraft directory, rather then the modID's directory. This method was added for mods that have innate Optifine compatibility, which requires textures to be in the minecraft directory. very optional. evade if possible.  
 
 # Integrating Applecrates natively in your own mod  
-The entire previous guide was written to make a seperate mod as an addon and compat layer to applecrates and the mod of your choosing.  
+The entire previous guide was mostly written to make a seperate mod as an addon and compat layer to applecrates and the mod of your choosing.  
 If you wish to directly integrate Applecrates in your mod as innate support, follow these extra steps:   
 
+### Aforementioned best practice  
+Make sure all applecrates reference and imports are located in one class only.  
+Move all your code to a class called i.e. : CrateCompat.  
+To prevent the class from loading when applecrates is not installed, check if the mod is loaded. If its not loaded, do not execute the init() method or any code from the class.  
+  
+Neo/Forge example  
+```java
+        if (ModList.get().isLoaded("applecrates")){
+            CrateCompat.init();
+        }
+```
 
