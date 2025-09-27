@@ -1,6 +1,6 @@
 ## Maven  
 
-add apple crates to your modding environement : 
+Add apple crates to your modding environement   
   
 ```gradle
 repositories {
